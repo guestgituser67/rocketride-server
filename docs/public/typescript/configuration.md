@@ -26,7 +26,7 @@ connection until you call `attach()`, `login()`, or
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `auth` | `string` | — | Initial API key. Optional: omit and use `env.ROCKETRIDE_APIKEY`, or pass a credential directly to `login()`/`connect()`. |
+| `auth` | `string` | — | Initial API key. Optional: omit and use `env.ROCKETRIDE_APIKEY`, or pass a credential directly to `login()`/`connect()`. See [Which API key is used](/clients#which-api-key-is-used). |
 | `uri` | `string` | RocketRide Cloud | Initial server URI (e.g. `https://api.rocketride.ai` or `ws://localhost:5565`). Optional: omit and use `env.ROCKETRIDE_URI` or the built-in Cloud default; `attach()`, `login()`, and `connect()` accept URI overrides. |
 | `env` | `Record<string, string>` | `process.env` strings | Environment override used for `${ROCKETRIDE_*}` substitution and credential/URI defaults. In Node the SDK copies string values from `process.env`; it does **not** load `.env` files. |
 | `persist` | `boolean` | `false` | Automatic reconnection with capped linear backoff. See [Reconnection](#reconnection). |

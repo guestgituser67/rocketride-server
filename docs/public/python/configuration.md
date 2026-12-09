@@ -23,7 +23,7 @@ client = RocketRideClient(
 | Argument | Type | Default | Description |
 | --- | --- | --- | --- |
 | `uri` | `str` | RocketRide Cloud (`https://api.rocketride.ai`) | Server URI. Falls back to `ROCKETRIDE_URI` from the environment, then to the Cloud endpoint. See [URI scheme](/clients/python/connection#uri-scheme). |
-| `auth` | `str` | `None` | API key. Falls back to `ROCKETRIDE_APIKEY`. Omitting it leaves the client unauthenticated until [`connect(credential)`](/clients/python/connection) or `login()` supplies one. |
+| `auth` | `str` | `None` | API key. Falls back to `ROCKETRIDE_APIKEY`; see [Which API key is used](/clients#which-api-key-is-used). Omitting it leaves the client unauthenticated until [`connect(credential)`](/clients/python/connection) or `login()` supplies one. |
 | `env` | `dict` | — | Override the environment map used for `${ROCKETRIDE_*}` substitution and credential lookup. If omitted, the client copies `os.environ` and then merges `.env` underneath it — **process environment wins** over `.env` values. |
 | `module` | `str` | `CLIENT-0`, `CLIENT-1`, … | Client name for logging. |
 | `request_timeout` | `float` | — | Default timeout in **ms** for DAP requests. Prevents a single call from hanging. |
