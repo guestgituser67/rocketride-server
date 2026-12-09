@@ -50,6 +50,16 @@ describe('BillingApi reads', () => {
 		expect(call.mock.calls[1][1]).toEqual({ subcommand: 'earnings', orgId: 'org-1', from: 202601, to: 202612 });
 	});
 
+	it('getTransactions sends only the options the caller set', async () => {
+		const { api, call } = fakeClient({ rows: [] });
+
+		await api.getTransactions('org-1');
+		expect(call.mock.calls[0][1]).toEqual({ subcommand: 'transactions', orgId: 'org-1' });
+
+		await api.getTransactions('org-1', { scope: 'team', page: 2, pageSize: 10 });
+		expect(call.mock.calls[1][1]).toEqual({ subcommand: 'transactions', orgId: 'org-1', scope: 'team', page: 2, pageSize: 10 });
+	});
+
 	it('getHistory sends the cursor and limit only when given', async () => {
 		const { api, call } = fakeClient({ items: [], next: '50' });
 
