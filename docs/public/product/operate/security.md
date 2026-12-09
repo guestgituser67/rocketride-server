@@ -98,7 +98,10 @@ whatever `RR_SUBPROCESS_ENV` says:
   empty home folder of its own in the system temp folder instead, with `HOME`,
   `USERPROFILE`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME` and
   `XDG_STATE_HOME` (and on Windows `APPDATA`, `LOCALAPPDATA`, `HOMEDRIVE` and
-  `HOMEPATH`) pointing into it. When the launch ends the engine tries to
+  `HOMEPATH`) pointing into it, and `TMPDIR`, `TMP` and `TEMP` naming a `tmp`
+  folder inside it, on every platform, so a temporary file the task makes is
+  its own, not beside other launches' in the engine's temporary folder. When
+  the launch ends the engine tries to
   remove the folder; a removal that fails is logged, naming the folder, and
   the folder stays until a later server start removes it (once it is a day
   unchanged and its server is gone). Until then, what the task wrote there
