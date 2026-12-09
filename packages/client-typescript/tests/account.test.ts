@@ -54,4 +54,15 @@ describe('AccountApi invites', () => {
 		expect(client.call).toHaveBeenCalledWith('rrext_account_members', { subcommand: 'invite', orgId: 'org-1', ...params });
 		expect(result).toBeUndefined();
 	});
+
+	it('setDefaultOrg and resendInvite send the requests Python sends and resolve to undefined', async () => {
+		const client = fakeClient();
+		const api = new AccountApi(client);
+		expect(await api.setDefaultOrg('org-1')).toBeUndefined();
+		expect(await api.resendInvite('org-1', 'user-1')).toBeUndefined();
+		expect(client.call.mock.calls).toEqual([
+			['rrext_account_me', { subcommand: 'set_default_org', orgId: 'org-1' }],
+			['rrext_account_members', { subcommand: 'resend_invite', orgId: 'org-1', userId: 'user-1' }],
+		]);
+	});
 });
