@@ -134,6 +134,8 @@ Connections (.env, written by 'rocketride login' / 'init'):
 
 Run 'rocketride <command> --help' for details, e.g. 'rocketride app --help'.`,
 		);
+	// A wrong command line exits 2 (--help and --version exit 0); every command created below copies this
+	program.exitOverride((err) => process.exit(err.exitCode === 0 ? 0 : 2));
 	registerAuthCommands(program);
 	registerTaskCommands(program);
 	registerValidateCommands(program);
