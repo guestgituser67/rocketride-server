@@ -356,7 +356,6 @@ class EventMixin(DAPClient):
                 await self._caller_on_disconnected(reason, has_error)
             except Exception as e:
                 self.debug_message(f'Error {e} in user disconnected event handler')
-                raise
 
         await super().on_disconnected(reason, has_error)
 

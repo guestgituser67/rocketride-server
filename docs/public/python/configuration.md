@@ -47,7 +47,7 @@ raises `TypeError` when the client awaits it).
 | --- | --- | --- |
 | `on_event` | per server event | Receives each event `dict`. Subscribe per-task with [`add_monitor`](/clients/python/pipelines#events). |
 | `on_connected` | connection established | Receives connection info. |
-| `on_disconnected` | connection lost **after** being connected | Args: `reason`, `has_error`. Do not call `disconnect()` here if you want auto-reconnect. |
+| `on_disconnected` | connection lost **after** being connected | Args: `reason`, `has_error`. Do not call `disconnect()` here if you want auto-reconnect. An exception in the handler is logged and cleanup continues. |
 | `on_connect_error` | each failed **reconnect** attempt (persist mode) | Args: `message: str`. An initial `connect()` failure raises to the caller instead. On auth failure the client stops retrying. |
 | `on_protocol_message` | per raw DAP message | Plain callable; for protocol debugging. |
 | `on_debug_message` | per debug line | Plain callable; for debug output. |

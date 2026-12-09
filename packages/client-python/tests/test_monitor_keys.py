@@ -250,6 +250,33 @@ async def test_the_caller_hears_a_disconnect_only_after_its_connect(monkeypatch)
     assert heard == ['dropped']
 
 
+@pytest.mark.asyncio
+async def test_a_raising_disconnect_handler_is_logged_and_the_teardown_still_runs(monkeypatch):
+    """As in TypeScript: the caller's error is logged, and the client's own disconnect handling still runs."""
+    shell = _ClientShell()
+    shell._connect_subscribers = []
+    shell._caller_connected = True
+    shell._caller_on_connected = None
+    logged = []
+    shell.debug_message = logged.append
+
+    async def on_disconnected(reason, has_error):
+        raise ValueError('handler failed')
+
+    shell._caller_on_disconnected = on_disconnected
+    teardown = []
+
+    async def record(self, *args):
+        teardown.append(args)
+
+    monkeypatch.setattr(DAPClient, 'on_disconnected', record)
+
+    await shell.on_disconnected('closed', True)
+
+    assert teardown == [('closed', True)]
+    assert logged == ['Error handler failed in user disconnected event handler']
+
+
 def test_a_listener_registered_twice_is_two_registrations_and_a_disposer_removes_its_own_once():
     shell = _ClientShell()
     shell._connect_subscribers = []

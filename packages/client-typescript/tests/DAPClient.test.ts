@@ -246,6 +246,17 @@ describe('DAPClient transport epochs', () => {
 	});
 });
 
+describe('DAPClient with no connection', () => {
+	test('a request after the transport drops says the server is not connected and sends nothing', async () => {
+		const transport = new ControlledTransport();
+		const client = new ObservableDAPClient(transport);
+		await transport.disconnected('lost');
+
+		await expect(client.request({ type: 'request', seq: 0, command: 'ping' })).rejects.toThrow(/^Server is not connected$/);
+		expect(transport.sent).toEqual([]);
+	});
+});
+
 describe('DAPClient request timeout', () => {
 	/** The client's private pending-request table, read for assertions only. */
 	const pendingOf = (client: DAPClient): Map<number, unknown> => (client as unknown as { _pendingRequests: Map<number, unknown> })._pendingRequests;
